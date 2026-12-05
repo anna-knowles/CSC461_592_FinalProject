@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7eedde2a823104290d8f6989fd9edc, type: 3}
+  m_Name: Question3
+  m_EditorClassIdentifier: Assembly-CSharp::QuestionData
+  statement: 
+  image: {fileID: 21300000, guid: 3be651f8812d9e74db24c393f9939afb, type: 3}
+  factIsTrue: 1
+  madeByAI: 0
+  explanation: 'Humans breathe out carbon dioxide (C02) becuase it is a waste product
+    created from where our cells use oxygen to turn food into energy.
+
+
+    This
+    fact was true and made by a human. Looking at the simplicity and conciseness
+    of the image, one could tell a human made it.'

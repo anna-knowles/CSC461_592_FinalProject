@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7eedde2a823104290d8f6989fd9edc, type: 3}
+  m_Name: Question7
+  m_EditorClassIdentifier: Assembly-CSharp::QuestionData
+  statement: 
+  image: {fileID: 21300000, guid: 49f986d9f40c5b24cab2f073623131df, type: 3}
+  factIsTrue: 1
+  madeByAI: 0
+  explanation: 'Rainforest biomes are forests that receive massive amounts of rainfall.
+
+
+    This
+    fact was true and human-made. By looking at its conciseness and simplicity, one
+    could tell it was human-made. '
