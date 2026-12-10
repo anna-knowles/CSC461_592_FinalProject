@@ -10,6 +10,18 @@ public class QuizManager : MonoBehaviour
     public GameObject playAgainButton;     // shown only when the round ends
     public float revealSeconds = 6f;
 
+    [Header("Answer Sounds")]
+    public AudioClip correctAnswerSound;
+    public AudioClip incorrectAnswerSound;
+
+    public AudioClip applauseSound;
+
+    [Header("End Game Celebration")]
+    public AnimalAnimation[] animals;
+
+    public float applauseStartTime = 2f;
+    public float applauseLength = 4f;
+
     public float roundSeconds = 120f;
     float timeLeft;
     bool timerRunning;
@@ -102,6 +114,17 @@ public class QuizManager : MonoBehaviour
         bool factRight = pickedTrue == q.factIsTrue;
         bool authorRight = pickedAI == q.madeByAI;
 
+        if (factRight && authorRight)
+        {
+            if (correctAnswerSound != null)
+                AudioSource.PlayClipAtPoint(correctAnswerSound, Camera.main.transform.position);
+        }
+        else
+        {
+            if (incorrectAnswerSound != null)
+                AudioSource.PlayClipAtPoint(incorrectAnswerSound, Camera.main.transform.position);
+        }
+
         int points = 0;
         if (factRight) points += 100;
         if (authorRight) points += 100;
@@ -133,13 +156,38 @@ public class QuizManager : MonoBehaviour
 
     void EndRound()
     {
+        Debug.Log("END ROUND CALLED");
         StopAllCoroutines();
         timerRunning = false;
         CanAnswer = false;
         gameOver = true;
         ui.SetTimer(Mathf.Max(0f, timeLeft));
         ui.ShowResults(score);
+        if (applauseSound != null)
+        {
+            StartCoroutine(PlayApplause());
+        }
+        foreach (AnimalAnimation animal in animals)
+        {
+            if (animal != null)
+                animal.Celebrate();
+        }
         if (playAgainButton != null) playAgainButton.SetActive(true);
+    }
+
+
+    IEnumerator PlayApplause()
+    {
+        AudioSource source = gameObject.AddComponent<AudioSource>();
+
+        source.clip = applauseSound;
+        source.spatialBlend = 0f;
+        source.time = applauseStartTime;
+        source.Play();
+
+        yield return new WaitForSeconds(applauseLength);
+
+        Destroy(source);
     }
 
     void Shuffle()
